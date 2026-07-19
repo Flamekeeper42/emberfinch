@@ -1,0 +1,5 @@
+# Optional vector-memory stack. Use on Windows or a compatible glibc Linux host.
+-r requirements-web.txt
+numpy>=1.26,<3
+sentence-transformers>=3,<6
+faiss-cpu>=1.8,<2

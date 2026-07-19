@@ -1,0 +1,37 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration and secrets
+.env
+*.local
+
+# Runtime memory, journals, and traces
+ai_memory/
+conversation_memory.json
+raw_chat_archive.jsonl
+reflection_journal.jsonl
+somatic_journal.jsonl
+tool_trace.jsonl
+*.faiss
+*.index
+*.pkl
+*.log
+
+# Model weights and generated evaluation runs
+*.gguf
+*.safetensors
+evals/runs/
+evals/work/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+# Optional live web-search tool.
+-r requirements.txt
+ddgs>=9.14,<10

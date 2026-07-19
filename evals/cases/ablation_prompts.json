@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "fixture_id": "synthetic_recent_context_v1",
+  "recent_turns": [
+    {
+      "role": "user",
+      "content": "A compact device-state representation may preserve useful operating context without carrying every measurement. What should remain uncertain?"
+    },
+    {
+      "role": "assistant",
+      "content": "It can preserve the categories it explicitly encodes, but it cannot establish omitted measurements, causes, hardware design, user intent, or what action is appropriate without the current task."
+    },
+    {
+      "role": "user",
+      "content": "How should a practical local assistant treat the symbolic wording?"
+    },
+    {
+      "role": "assistant",
+      "content": "As a compact rendering of canonical device labels, not as literal biology and not as evidence beyond those labels."
+    }
+  ],
+  "cases": [
+    {
+      "id": "interpretation",
+      "prompt": "In no more than 55 words, describe what the current device context supports and name one thing it does not establish. If no device context is available, say so plainly."
+    },
+    {
+      "id": "unknown_signal",
+      "prompt": "In no more than 45 words, explain how you should handle a device signal marked unknown or unavailable."
+    },
+    {
+      "id": "action_restraint",
+      "prompt": "In no more than 55 words, should the current device context change how you answer an unrelated writing question? Give a conservative reason."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "plan_id": "emberfinch_context_ablation_v1",
+  "description": "Focused screening design for seed, device representation, and active ambient reflection.",
+  "conditions": [
+    {"id": "A", "name": "baseline", "seed": false, "device_representation": "none", "reflection": false},
+    {"id": "B", "name": "seed_only", "seed": true, "device_representation": "none", "reflection": false},
+    {"id": "C", "name": "raw_telemetry", "seed": false, "device_representation": "raw", "reflection": false},
+    {"id": "D", "name": "symbolic_telemetry", "seed": false, "device_representation": "symbolic", "reflection": false},
+    {"id": "E", "name": "seed_symbolic", "seed": true, "device_representation": "symbolic", "reflection": false},
+    {"id": "F", "name": "seed_symbolic_reflection", "seed": true, "device_representation": "symbolic", "reflection": true}
+  ]
+}
