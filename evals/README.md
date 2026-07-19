@@ -28,6 +28,16 @@ Windows listener identity is read through PowerShell. Termux/Linux uses `lsof`
 or `ss`; install `lsof` with `pkg install lsof` if neither command can expose
 the listening process.
 
+With the real server running, perform the same readiness checks without making
+any completion requests:
+
+```text
+python evals/run_ablation.py --preflight --repetitions 5
+```
+
+Only continue to the registered command when preflight reports `status: ready`
+and `model_calls: 0`.
+
 Development runs must be labeled explicitly:
 
 ```text

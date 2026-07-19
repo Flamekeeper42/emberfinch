@@ -12,6 +12,7 @@ import os
 import platform
 import random
 import sys
+import tempfile
 import uuid
 from dataclasses import asdict, fields, replace
 from datetime import datetime, timezone
@@ -351,6 +352,11 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument(
+        "--preflight",
+        action="store_true",
+        help="verify registered runtime and provenance without model generation",
+    )
+    parser.add_argument(
         "--exploratory",
         action="store_true",
         help="bypass registered-run gates and label the output exploratory",
@@ -363,6 +369,8 @@ def main() -> int:
     if args.repetitions < 1:
         raise SystemExit("--repetitions must be at least 1")
     registered = not args.exploratory
+    if args.preflight and not registered:
+        raise ReadinessError("--preflight is only available for registered mode")
     plan_path = args.plan.expanduser().resolve()
     cases_path = args.cases.expanduser().resolve()
     plan = _read_json(plan_path)
@@ -452,6 +460,38 @@ def main() -> int:
                 else None
             ),
         )
+
+    if args.preflight:
+        if evidence_context is None:
+            raise ReadinessError("Registered evidence context was not created")
+        with tempfile.TemporaryDirectory(prefix="emberfinch-preflight-") as directory:
+            preflight_config = replace(
+                base,
+                **common,
+                memory_dir=Path(directory),
+                seed_enabled=True,
+            )
+            preflight_agent = LLaMAAgent(preflight_config)
+            runtime = validate_registered_runtime(preflight_agent)
+        verify_evidence_unchanged(ROOT, evidence_context)
+        print(
+            json.dumps(
+                {
+                    "status": "ready",
+                    "model": evidence_context.public["model"],
+                    "server": evidence_context.public["server"],
+                    "git": evidence_context.public["git"],
+                    "runtime": runtime,
+                    "snapshot_sha256": _sha256_text(
+                        json.dumps(asdict(snapshot), sort_keys=True)
+                    ),
+                    "state_key": state.state_key,
+                    "model_calls": 0,
+                },
+                indent=2,
+            )
+        )
+        return 0
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_dir = (

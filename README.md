@@ -119,6 +119,7 @@ python evals/run_ablation.py --dry-run --repetitions 5
 With `llama-server` running:
 
 ```powershell
+python evals/run_ablation.py --preflight --repetitions 5
 python evals/run_ablation.py --repetitions 5
 ```
 

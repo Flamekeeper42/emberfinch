@@ -321,7 +321,11 @@ class AblationTests(unittest.TestCase):
         )
         completion = Response({"content": "A bounded fixture response."})
         evidence = EvidenceContext(
-            public={"fixture": True},
+            public={
+                "model": {"filename": "Qwen2.5-3B-Instruct-Q5_K_M.gguf"},
+                "server": {"version": "fixture"},
+                "git": {"commit": "fixture", "dirty": False},
+            },
             api_url="http://127.0.0.1:18081/completion",
             server_identity={"pid": 1},
             server_properties_sha256="fixture",
@@ -369,6 +373,65 @@ class AblationTests(unittest.TestCase):
                 all("seed" in call.kwargs["json"] for call in post.call_args_list)
             )
             verify_end.assert_called_once()
+
+    def test_registered_preflight_makes_no_completion_request(self):
+        class Response:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {
+                    "model_path": "Qwen2.5-3B-Instruct-Q5_K_M.gguf",
+                    "chat_template": "<|im_start|>",
+                    "default_generation_settings": {"n_ctx": 16384},
+                }
+
+        snapshot = DeviceSnapshot(
+            observed_at="2026-07-19T12:00:00+00:00",
+            memory_percent=50.0,
+            memory_total_gb=16.0,
+            memory_available_gb=8.0,
+            external_power=True,
+        )
+        evidence = EvidenceContext(
+            public={
+                "model": {"filename": "Qwen2.5-3B-Instruct-Q5_K_M.gguf"},
+                "server": {"version": "fixture"},
+                "git": {"commit": "fixture", "dirty": False},
+            },
+            api_url="http://127.0.0.1:18081/completion",
+            server_identity={"pid": 1},
+            server_properties_sha256="fixture",
+            git_commit="fixture",
+        )
+        argv = [
+            "run_ablation.py",
+            "--preflight",
+            "--repetitions",
+            "5",
+            "--api-url",
+            evidence.api_url,
+            "--model-path",
+            "Qwen2.5-3B-Instruct-Q5_K_M.gguf",
+        ]
+        output = io.StringIO()
+        with patch.object(sys, "argv", argv), patch(
+            "evals.run_ablation.collect_device_snapshot", return_value=snapshot
+        ), patch(
+            "evals.run_ablation.collect_evidence", return_value=evidence
+        ), patch(
+            "evals.run_ablation.verify_evidence_unchanged"
+        ) as verify_end, patch(
+            "model_client.requests.get", return_value=Response()
+        ), patch(
+            "model_client.requests.post"
+        ) as post, contextlib.redirect_stdout(output):
+            self.assertEqual(run_ablation_main(), 0)
+        post.assert_not_called()
+        verify_end.assert_called_once()
+        payload = json.loads(output.getvalue())
+        self.assertEqual(payload["status"], "ready")
+        self.assertEqual(payload["model_calls"], 0)
 
 
 if __name__ == "__main__":
