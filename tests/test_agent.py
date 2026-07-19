@@ -101,6 +101,37 @@ class AgentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Could not read archetype seed"):
                 LLaMAAgent(missing)
 
+    def test_evaluation_transport_controls_are_opt_in(self):
+        class Response:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"content": "bounded answer"}
+
+        with tempfile.TemporaryDirectory() as directory, patch(
+            "model_client.requests.post", return_value=Response()
+        ) as post:
+            agent = LLaMAAgent(self.config(directory))
+            self.assertEqual(agent._send_prompt("ordinary"), ("bounded answer", True))
+            ordinary_payload = post.call_args.kwargs["json"]
+            self.assertTrue(ordinary_payload["cache_prompt"])
+            self.assertNotIn("seed", ordinary_payload)
+
+            self.assertEqual(
+                agent._send_prompt(
+                    "evaluation",
+                    sampler_seed=314159,
+                    cache_prompt=False,
+                ),
+                ("bounded answer", True),
+            )
+            evaluation_payload = post.call_args.kwargs["json"]
+            self.assertEqual(evaluation_payload["seed"], 314159)
+            self.assertFalse(evaluation_payload["cache_prompt"])
+            with self.assertRaisesRegex(ValueError, "non-negative"):
+                agent._send_prompt("invalid", sampler_seed=-1)
+
     def test_seed_loader_is_bounded_and_prompt_budget_accounts_for_it(self):
         with tempfile.TemporaryDirectory() as directory:
             seed_path = Path(directory) / "test-seed.txt"
@@ -335,13 +366,18 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(agent.chat("first question"), "first answer")
             history_before = list(agent.memory_manager.context_history)
 
-            record = agent.reflection_engine.trigger()
+            record = agent.reflection_engine.trigger(
+                sampler_seed=271828,
+                cache_prompt=False,
+            )
             self.assertIsNotNone(record)
             self.assertEqual(agent.memory_manager.context_history, history_before)
             reflection_payload = post.call_args_list[1].kwargs["json"]
             self.assertEqual(
                 reflection_payload["n_predict"], agent.config.reflection_max_tokens
             )
+            self.assertEqual(reflection_payload["seed"], 271828)
+            self.assertFalse(reflection_payload["cache_prompt"])
             self.assertNotIn("AVAILABLE TOOLS", reflection_payload["prompt"])
             self.assertIn("You are Emberfinch", reflection_payload["prompt"])
 

@@ -141,6 +141,8 @@ class LLaMAAgent:
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
         stop: Optional[List[str]] = None,
+        sampler_seed: Optional[int] = None,
+        cache_prompt: bool = True,
     ) -> Tuple[str, bool]:
         with self.inference_lock:
             return self.model_client.complete(
@@ -149,6 +151,8 @@ class LLaMAAgent:
                 max_tokens=max_tokens,
                 stop=stop,
                 system_prompt=self.seed.text,
+                sampler_seed=sampler_seed,
+                cache_prompt=cache_prompt,
             )
 
     @staticmethod

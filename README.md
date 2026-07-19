@@ -113,19 +113,20 @@ reviewable implementation trail.
 First inspect the plan without contacting a model:
 
 ```powershell
-python evals/run_ablation.py --dry-run
+python evals/run_ablation.py --dry-run --repetitions 5
 ```
 
 With `llama-server` running:
 
 ```powershell
-python evals/run_ablation.py --repetitions 3
+python evals/run_ablation.py --repetitions 5
 ```
 
 The matrix isolates seed, telemetry representation, and ambient reflection.
 Run records go to `evals/runs/`, which is ignored until a human privacy review
 selects an artifact for publication. See the [evaluation protocol](docs/research-protocol.md)
-and [evaluation runner](evals/README.md).
+and [evaluation runner](evals/README.md). Development-only runs require the
+explicit `--exploratory` flag.
 
 ## Documentation
 

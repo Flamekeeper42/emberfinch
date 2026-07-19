@@ -170,7 +170,13 @@ class ReflectionPulseEngine:
         if self._thread and self._thread.is_alive():
             self._thread.join(timeout=max(1.0, self.config.reflection_pulse_poll_seconds * 2))
 
-    def trigger(self, trigger: str = "manual", wait_for_agent: bool = True) -> Optional[AmbientReflection]:
+    def trigger(
+        self,
+        trigger: str = "manual",
+        wait_for_agent: bool = True,
+        sampler_seed: Optional[int] = None,
+        cache_prompt: bool = True,
+    ) -> Optional[AmbientReflection]:
         if not wait_for_agent and self.agent.user_activity_event.is_set():
             return None
         acquired = self.agent.inference_lock.acquire(blocking=wait_for_agent)
@@ -179,11 +185,21 @@ class ReflectionPulseEngine:
         try:
             if not wait_for_agent and self.agent.user_activity_event.is_set():
                 return None
-            return self._generate_locked(trigger)
+            return self._generate_locked(
+                trigger,
+                sampler_seed=sampler_seed,
+                cache_prompt=cache_prompt,
+            )
         finally:
             self.agent.inference_lock.release()
 
-    def _generate_locked(self, trigger: str) -> Optional[AmbientReflection]:
+    def _generate_locked(
+        self,
+        trigger: str,
+        *,
+        sampler_seed: Optional[int] = None,
+        cache_prompt: bool = True,
+    ) -> Optional[AmbientReflection]:
         history = _complete_recent_turns(
             self.agent.memory_manager.context_history,
             self.config.reflection_context_turns,
@@ -204,6 +220,8 @@ class ReflectionPulseEngine:
             temperature=self.config.reflection_temperature,
             max_tokens=self.config.reflection_max_tokens,
             stop=["\n\n", "</reflection>"],
+            sampler_seed=sampler_seed,
+            cache_prompt=cache_prompt,
         )
         if not succeeded:
             return None
