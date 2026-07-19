@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """CLI entry point and backward-compatible public API for the local agent."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Portable, bounded tools for the local agent on Windows and Termux."""
 
 from __future__ import annotations

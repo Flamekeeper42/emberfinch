@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Validated runtime configuration for the local agent pipeline."""
 
 from __future__ import annotations

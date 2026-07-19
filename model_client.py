@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """llama.cpp completion transport with model-capability discovery."""
 
 from __future__ import annotations

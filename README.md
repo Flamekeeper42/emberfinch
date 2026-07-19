@@ -16,6 +16,9 @@ It demonstrates software mechanisms and early evaluation tooling; it makes no
 claim about consciousness, sentience, subjective experience, or literal
 embodiment.
 
+> **Research prototype:** Provided on an "AS IS" basis, without warranties or
+> conditions of any kind. See [LICENSE](LICENSE).
+
 ## What is working
 
 - Windows and Linux/Termux-aware Python runtime
@@ -75,6 +78,36 @@ pip install -r requirements-vector.txt
 Copy `.env.example` values into your shell environment as needed; the runtime
 does not implicitly execute `.env` files.
 
+## Built with Codex during OpenAI Build Week
+
+Emberfinch began as a private local-agent prototype. During the July 13–21,
+2026 Build Week period, the author collaborated with Codex using GPT-5.6 Sol
+(high reasoning) to turn that prototype into this auditable snapshot.
+
+Codex accelerated repository inspection, modular extraction, cross-platform
+configuration, test construction, local llama.cpp/Qwen execution, controlled
+comparison tooling, privacy review, and documentation. The author made the key
+product and research decisions: keeping Emberfinch an orientation rather than a
+performed character; separating deterministic somatic monitoring from model
+reflection; using symbolic state as bounded data rather than literal biology;
+and retaining null and adverse findings instead of presenting generated text as
+evidence of model experience.
+
+The primary Codex session spans the baseline audit and the later Build Week
+extensions. Work after the event opened includes the live Qwen validation,
+Emberfinch seed, ambient reflection mechanism, somatic state, evaluation
+controls, ablation runner, and publication audit.
+
+```text
+Primary Codex session: 019f5bbc-1499-7f23-a5c9-3dd489fe913f
+Codex model: gpt-5.6-sol (high reasoning)
+```
+
+The private session transcript is not included because it contains personal and
+unrelated research context. The session ID, dated Git history, selected
+observations, and [development process](docs/development-process.md) provide the
+reviewable implementation trail.
+
 ## Six-condition live ablation
 
 First inspect the plan without contacting a model:
@@ -108,11 +141,23 @@ and [evaluation runner](evals/README.md).
 
 ## Verification
 
+Judges can exercise the deterministic mechanisms without downloading a model or
+rebuilding native dependencies:
+
 ```powershell
+pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python local_agent.py --somatic-once
+python evals/run_ablation.py --dry-run
 python -m compileall -q .
 ```
 
-No license has been assigned in this snapshot. That is a deliberate publication
-decision still to be made by the author; absence of a license does not grant
-reuse rights.
+The full conversational demonstration requires a compatible GGUF and a running
+`llama-server`, as described in Quick start. Supported platforms are Windows and
+Linux/Termux; GPU temperature is optional and other unavailable signals remain
+explicitly unknown.
+
+## License
+
+Copyright 2026 St John Rutherford. Licensed under the Apache License, Version
+2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

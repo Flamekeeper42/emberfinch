@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Bounded ambient reflection generation owned by the primary agent runtime."""
 
 from __future__ import annotations

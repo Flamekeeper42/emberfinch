@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Run the focused Emberfinch seed/somatic/reflection screening matrix."""
 
 from __future__ import annotations

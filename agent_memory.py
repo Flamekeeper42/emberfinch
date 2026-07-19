@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Conversation persistence and optional semantic-memory retrieval."""
 
 from __future__ import annotations

@@ -1,4 +1,6 @@
 @echo off
+rem SPDX-FileCopyrightText: 2026 St John Rutherford
+rem SPDX-License-Identifier: Apache-2.0
 setlocal EnableExtensions DisableDelayedExpansion
 
 rem Defaults can be overridden through environment variables or positional args.

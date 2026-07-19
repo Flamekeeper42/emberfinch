@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Core model/tool orchestration, independent of CLI and HTTP transport."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Model-family compatibility profiles for raw llama.cpp completions."""
 
 from __future__ import annotations

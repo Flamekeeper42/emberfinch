@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 St John Rutherford
+# SPDX-License-Identifier: Apache-2.0
+
 """Route-aware prompt sizing without requiring a platform-specific tokenizer."""
 
 from __future__ import annotations
