@@ -16,6 +16,12 @@ It demonstrates software mechanisms and early evaluation tooling; it makes no
 claim about consciousness, sentience, subjective experience, or literal
 embodiment.
 
+## Video demonstration
+
+[Watch the 2-minute 51-second Emberfinch Build Week demonstration](https://youtu.be/iQ6ZU3-nh9w).
+It shows deterministic somatic-state rendering, the bounded prompt architecture,
+a controlled live Qwen 2.5 3B response, and the registered ablation findings.
+
 > **Research prototype:** Provided on an "AS IS" basis, without warranties or
 > conditions of any kind. See [LICENSE](LICENSE).
 
