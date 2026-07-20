@@ -1,5 +1,10 @@
 # Focused evaluation protocol
 
+The reviewed Qwen2.5 3B run is governed by the audit-frozen
+[registered evaluation protocol](../evals/registrations/2026-07-19-qwen3b-context-ablation-v1.md).
+The registration records the pilot-informed hypotheses, ratings, failures,
+stopping rule, and deviation policy selected before that run.
+
 ## Scope
 
 This snapshot evaluates prompt-context mechanisms, not claims about model

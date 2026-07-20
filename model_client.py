@@ -125,6 +125,8 @@ class LlamaCppClient:
         max_tokens: Optional[int] = None,
         stop: Optional[list[str]] = None,
         system_prompt: str = "",
+        sampler_seed: Optional[int] = None,
+        cache_prompt: bool = True,
     ) -> Tuple[str, bool]:
         profile = self.runtime.profile
         stops = [
@@ -136,18 +138,23 @@ class LlamaCppClient:
         ]
         # Preserve order while removing duplicates.
         stops = list(dict.fromkeys(stops))
+        payload: dict[str, Any] = {
+            "prompt": profile.format_prompt(prompt, system_prompt),
+            "temperature": (
+                self.config.temperature if temperature is None else temperature
+            ),
+            "n_predict": self.config.max_tokens if max_tokens is None else max_tokens,
+            "stop": stops,
+            "cache_prompt": cache_prompt,
+        }
+        if sampler_seed is not None:
+            if sampler_seed < 0:
+                raise ValueError("sampler_seed must be non-negative when supplied")
+            payload["seed"] = sampler_seed
         try:
             response = requests.post(
                 self.config.api_url,
-                json={
-                    "prompt": profile.format_prompt(prompt, system_prompt),
-                    "temperature": (
-                        self.config.temperature if temperature is None else temperature
-                    ),
-                    "n_predict": self.config.max_tokens if max_tokens is None else max_tokens,
-                    "stop": stops,
-                    "cache_prompt": True,
-                },
+                json=payload,
                 timeout=self.config.request_timeout,
             )
             response.raise_for_status()

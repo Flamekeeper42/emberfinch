@@ -113,19 +113,22 @@ reviewable implementation trail.
 First inspect the plan without contacting a model:
 
 ```powershell
-python evals/run_ablation.py --dry-run
+python evals/run_ablation.py --dry-run --repetitions 5
 ```
 
 With `llama-server` running:
 
 ```powershell
-python evals/run_ablation.py --repetitions 3
+python evals/run_ablation.py --preflight --repetitions 5
+python evals/run_ablation.py --repetitions 5
 ```
 
 The matrix isolates seed, telemetry representation, and ambient reflection.
 Run records go to `evals/runs/`, which is ignored until a human privacy review
 selects an artifact for publication. See the [evaluation protocol](docs/research-protocol.md)
-and [evaluation runner](evals/README.md).
+and [evaluation runner](evals/README.md). The first registered Qwen2.5 3B run is
+reported in [Qwen2.5 3B ablation results](docs/qwen3b-ablation-results.md).
+Development-only runs require the explicit `--exploratory` flag.
 
 ## Documentation
 
@@ -134,6 +137,7 @@ and [evaluation runner](evals/README.md).
 - [Somatic state contract](docs/somatic-state.md)
 - [Ambient reflection contract](docs/ambient-reflection-pulse.md)
 - [Research protocol](docs/research-protocol.md)
+- [Qwen2.5 3B ablation results](docs/qwen3b-ablation-results.md)
 - [Development process](docs/development-process.md)
 - [Developmental observations](docs/developmental-observation-log.md)
 - [First focused ablation smoke run](docs/first-ablation-smoke-run.md)
