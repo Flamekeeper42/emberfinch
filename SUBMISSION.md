@@ -37,10 +37,15 @@ Emberfinch gives each kind of context an explicit lifecycle:
 
 ## Current evidence level
 
-The software invariants are covered by offline tests. The included behavioral
-outputs are early paired observations, not causal findings. The ablation runner
-prepares reproducible records but human rating and repeated trials remain work
-in progress.
+The software invariants are covered by offline tests. One registered Qwen2.5 3B
+run completed all 90 planned ordinary generations and five reflection
+generations, followed by blind human rating and hash-frozen analysis. Raw
+telemetry performed strongly in this fixture. The seed comparisons were
+favorable in aggregate but missed the registered repetition threshold, while
+the current symbolic and reflection conditions produced more unsupported
+extrapolation. These are scoped, pilot-informed results rather than causal or
+model-general findings. See the
+[registered result](docs/qwen3b-ablation-results.md).
 
 ## Deliberate boundaries
 

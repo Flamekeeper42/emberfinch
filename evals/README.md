@@ -67,6 +67,28 @@ Rate `review/ratings.csv` before opening `private/review_key.jsonl`. The exporte
 uses opaque randomized identifiers, refuses to overwrite an existing package,
 and hashes its source and output files.
 
+After human ratings are complete, record and independently verify a freeze
+receipt containing the final ratings hash before opening the private key. The
+attestation flag is an explicit procedural assertion that the condition key has
+not yet been opened:
+
+```text
+python evals/freeze_ratings.py evals/runs/<run-id> --attest-key-unopened
+```
+
+The registered analysis script refuses to proceed if `ratings.csv`, the
+blinded items, or the private key no longer matches its recorded hash:
+
+```text
+python evals/analyze_review.py evals/runs/<run-id>
+```
+
+The script writes machine-readable and Markdown results beneath the ignored
+run directory. It reports ordinal distributions, paired win/tie/loss counts,
+failure categories and affected IDs, repetition-level factual differences, and
+the registered decision-rule checks. Publishing any response-level derivative
+still requires privacy review.
+
 Run files may contain broad device telemetry or generated text. Review them
 before copying anything into a tracked location. Do not hand-edit raw records,
 manifests, review items, or the private key.
